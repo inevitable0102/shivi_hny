@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Shivi · Happy New Year 2027</title>
+<meta property="og:title" content="Shivi, something for you ♡">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fdf8f0;--peach:#ffd9c4;--coral:#e26d62;--teal:#1f4e52;--gold:#c59a48;--mint:#c8e9dd}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--ivory);color:var(--teal);font-family:'DM Sans',sans-serif;text-align:center;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+body.locked section{display:none}
+.blob{position:fixed;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.6;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(12vw,10vh) scale(1.15)}}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 18px}
+section>*{opacity:0;transform:translateY(34px);transition:opacity 1.1s,transform 1.1s}
+section.seen>*{opacity:1;transform:none}
+section.seen>*:nth-child(2){transition-delay:.18s}section.seen>*:nth-child(3){transition-delay:.36s}section.seen>*:nth-child(n+4){transition-delay:.54s}
+h2{font:italic 500 clamp(34px,9vw,50px)/1.1 'Cormorant Garamond',serif}
+.hand{font:500 24px 'Caveat',cursive;color:var(--coral)}
+button{font:500 13px 'DM Sans';letter-spacing:2px;text-transform:uppercase;color:#fff;background:var(--teal);border:0;border-radius:40px;padding:14px 26px;cursor:pointer;transition:transform .2s}
+button:active{transform:scale(.94)}
+
+#intro{position:fixed;inset:0;z-index:30;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 45%,#2b6b6c,#123638 60%,#0a2226);color:#fdf3df;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:14vh 16px 4vh;transition:transform 1.1s cubic-bezier(.7,0,.2,1),visibility 0s 1.1s}
+#intro.open{transform:translateY(-102%);visibility:hidden}
+#intro:not(.open){transition:transform 1.1s}
+#intro:before{content:"";position:absolute;inset:14px;border:1px solid #e8c77a77;border-radius:220px 220px 20px 20px;pointer-events:none}
+.hang{position:absolute;top:0;width:1px;background:linear-gradient(#e8c77a22,#e8c77a);transform-origin:top;animation:swing 4s ease-in-out infinite alternate}
+.hang:after{content:"♡";position:absolute;bottom:-18px;left:-9px;color:#ffb7a8;font-size:22px;text-shadow:0 0 12px #ff9d8c}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#intro h1{font:italic 500 clamp(44px,12vw,82px)/1 'Cormorant Garamond',serif}
+#year{font:600 clamp(80px,25vw,160px)/1 'Cormorant Garamond',serif;background:linear-gradient(#fff3cc,#e8bd62 55%,#b9853a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.script{font:500 30px 'Caveat';color:var(--peach)}
+.from{font:italic 22px 'Cormorant Garamond'}
+#seal{background:linear-gradient(120deg,#f08a7b,#d95d62);padding:16px 34px;animation:ring 2s infinite}
+@keyframes ring{from{box-shadow:0 0 0 0 #f08a7baa}to{box-shadow:0 0 0 20px #f08a7b00}}
+
+.arch{position:relative;width:min(70vw,290px);aspect-ratio:3/4;border-radius:200px 200px 22px 22px;padding:10px;border:1px solid var(--gold)}
+.arch div{width:100%;height:100%;border-radius:190px 190px 14px 14px;overflow:hidden;background:linear-gradient(#c8e9dd,#ffd9c4 65%,#f7c4a8);display:flex;align-items:center;justify-content:center;font:italic 90px 'Cormorant Garamond';color:#fff}
+.arch img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;bottom:-14px;right:-12px;background:#fff;padding:5px 20px;border-radius:30px;transform:rotate(-6deg);box-shadow:0 8px 20px #1f4e5226;font:700 28px 'Caveat';color:var(--coral)}
+
+.jar{width:min(80vw,300px);padding:34px 20px 26px;border:3px solid #fff;border-radius:46px 46px 70px 70px;background:#ffffff70;box-shadow:inset 0 0 30px #c8e9dd,0 20px 45px #1f4e5222;position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:20px}
+.jar:before{content:"take these 😛";position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:#fff;border-radius:12px;padding:7px 28px;font:700 22px 'Caveat'}
+.pill{height:38px;padding:0;background:linear-gradient(90deg,#e26d62 50%,#fff 50%);box-shadow:0 6px 12px #1f4e5233;transform:rotate(-14deg)}
+.pill:nth-child(even){background:linear-gradient(90deg,#2b8a83 50%,#fff 50%);transform:rotate(18deg)}
+.pill.taken{opacity:.25}
+#dose{min-height:64px;max-width:320px;font:italic 600 26px/1.25 'Cormorant Garamond'}
+
+#hug{width:210px;height:210px;border-radius:50%;padding:12px;background:conic-gradient(var(--coral) var(--p,0%),#fff 0);box-shadow:0 20px 45px #e26d6240;touch-action:none;user-select:none;-webkit-user-select:none}
+#hug span{display:flex;width:100%;height:100%;border-radius:50%;background:var(--ivory);color:var(--coral);align-items:center;justify-content:center;font-size:90px;animation:beat 1.4s infinite}
+@keyframes beat{50%{font-size:102px}}
+
+#night{position:relative;width:min(88vw,380px);height:min(62vh,500px);border-radius:200px 200px 24px 24px;background:linear-gradient(#0b2730,#1f5a63 60%,#e8917c);overflow:hidden;cursor:pointer;box-shadow:0 0 0 8px #fff,0 0 0 9px var(--gold),0 24px 50px #1f4e5240}
+#night canvas{width:100%;height:100%}
+#bouquet{width:min(88vw,380px);touch-action:manipulation;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.row button{background:#fff;color:var(--teal);padding:11px 18px}
+.row button.on{background:var(--coral);color:#fff}
+#post{width:min(80vw,320px);border-radius:14px;box-shadow:0 20px 45px #1f4e5233;transform:rotate(-2deg)}
+
+.env{position:relative;width:min(84vw,330px);height:220px;margin-top:170px;cursor:pointer}
+.env .back,.env .front{position:absolute;inset:0;border-radius:12px}
+.env .back{background:#2b6b6c}
+.env .front{z-index:3;background:linear-gradient(#3f8582,#2f7372);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;inset:0 0 auto;height:125px;background:#1f5a5c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:4}
+.env .note{position:absolute;left:5%;width:90%;top:10px;height:200px;background:#fffdf8;border-radius:8px;z-index:2;transition:transform 1s .6s;display:flex;flex-direction:column;justify-content:center;padding:14px;font:italic 21px/1.35 'Cormorant Garamond'}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .note{transform:translateY(-180px) rotate(-2deg)}
+#sticker{width:120px}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:32}
+#sound{position:fixed;top:14px;right:14px;z-index:35;width:42px;height:42px;padding:0;font-size:18px;background:var(--coral)}
+</style>
+</head>
+<body class="locked">
+<i class="blob" style="background:var(--peach);top:-25vmax;left:-25vmax"></i>
+<i class="blob" style="background:var(--mint);bottom:-30vmax;right:-25vmax;animation-delay:-8s"></i>
+
+<div id="intro">
+  <p class="script">for Shivi ♡</p>
+  <h1>Happy<br>New Year</h1>
+  <div id="year">2027</div>
+  <p class="from">Baby 😘 <br></p>
+  <button id="seal">open, it 🫠</button>
+</div>
+
+<section>
+  <div class="arch">
+    <div><img src="Shivi.jpg" alt="Shivi" onerror="this.parentNode.textContent='A'"></div>
+    <span class="tag">Shivi 😁</span>
+  </div>
+  <h2>Someone Special</h2>
+  <p class="hand">scroll, jaan ↓</p>
+</section>
+
+<section>
+  <h2>Get well soon, darling</h2>
+  <div class="jar" id="jar"></div>
+  <p id="dose"></p>
+  <p class="hand">take one pill</p>
+</section>
+
+<section>
+  <h2>A hug till you're better</h2>
+  <button id="hug" aria-label="hold for a hug"><span>♡</span></button>
+  <p class="hand" id="hugtext">press and hold</p>
+</section>
+
+<section>
+  <h2>😘😘</h2>
+  <div id="night"><canvas></canvas></div>
+  <p class="hand">tap inside , to explore more 😛</p>
+</section>
+
+<section>
+  <h2>Flowers for Shivi</h2>
+  <canvas id="bouquet" width="600" height="640"></canvas>
+  <div class="row">
+    <button data-f="rose" class="on">rose</button>
+    <button data-f="daisy">daisy</button>
+    <button data-f="tulip">tulip</button>
+  </div>
+  <p class="hand">tap to add more</p>
+</section>
+
+<section>
+  <h2>Keep this one</h2>
+  <canvas id="post" width="1080" height="1350"></canvas>
+  <button id="save">save my card</button>
+</section>
+
+<section>
+  <h2>One last thing</h2>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="note">Shivi, my only wish for 2027 is to see you healthy and smiling. Rest well. will meet u soon 🫠.<span class="hand">🌹, Shivam</span></div>
+    <div class="front"></div><div class="flap"></div>
+  </div>
+  <img id="sticker" src="sticker.gif" alt="" onerror="this.remove()">
+  <div class="row"><button id="reply">back to Shivam </button><button id="again">from the start</button></div>
+</section>
+
+<canvas id="fw"></canvas>
+<button id="sound" aria-label="sound">♪</button>
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const TAU=Math.PI*2, rand=(a,b)=>a+Math.random()*(b-a);
+const sections=$$('section');
+history.scrollRestoration='manual';
+scrollTo(0,0);
+
+[[7,15],[18,9],[30,5],[70,6],[82,11],[93,17]].forEach(([x,h],i)=>{const e=document.createElement('i');e.className='hang';e.style.cssText=`left:${x}%;height:${h}vh;animation-delay:${-i*.7}s`;$('#intro').appendChild(e)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen')}),{threshold:.25});
+
+/* sound */
+let ac,muted=false,n=0;
+function tone(f){if(!ac||muted||document.hidden)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.7)}
+function music(){
+ if(ac)return;
+ ac=new(window.AudioContext||window.webkitAudioContext)();
+ $('#song').play().catch(()=>{const m=[392,523,523,523,659,587,523,587,659,523,523,659,784,880];setInterval(()=>tone(m[n++%m.length]),540)});
+}
+$('#sound').onclick=()=>{music();muted=!muted;$('#song').muted=muted;$('#sound').textContent=muted?'✕':'♪'};
+
+let idle=0;
+$('#seal').onclick=()=>{
+ music();
+ document.body.classList.remove('locked');
+ scrollTo(0,0);
+ $('#intro').classList.add('open');
+ sections.forEach(s=>io.observe(s));
+ volley(6);idle=0;
+};
+
+/* fireworks */
+const fw=$('#fw'),f=fw.getContext('2d');let rockets=[],sparks=[];
+const size=()=>{fw.width=innerWidth;fw.height=innerHeight};size();addEventListener('resize',size);
+const COL=['#ff7a68','#ffbd4a','#2fb8a6','#ff9f7a','#e8c15f'];
+const launch=(x,y)=>rockets.push({x,y:y+220,ty:y});
+const volley=k=>{for(let i=0;i<k;i++)setTimeout(()=>launch(rand(.12,.88)*innerWidth,rand(.12,.5)*innerHeight),i*260)};
+function burst(x,y){const c=COL[Math.random()*5|0],c2=COL[Math.random()*5|0],heart=Math.random()<.2;
+ for(let i=0;i<90;i++){const a=i/90*TAU;let vx,vy;
+  if(heart){vx=16*Math.sin(a)**3*.25;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.25}
+  else{const v=i%3?rand(3,5):rand(.5,2.5),d=rand(0,TAU);vx=Math.cos(d)*v;vy=Math.sin(d)*v}
+  sparks.push({x,y,vx,vy,l:1,c:i%3?c:c2})}
+ tone([784,880,1047][Math.random()*3|0])}
+function fireworks(k){
+ f.clearRect(0,0,fw.width,fw.height);f.lineCap='round';
+ const line=(x1,y1,x2,y2,c,w,a)=>{f.globalAlpha=a;f.strokeStyle=c;f.lineWidth=w;f.beginPath();f.moveTo(x1,y1);f.lineTo(x2,y2);f.stroke()};
+ rockets=rockets.filter(r=>{r.y-=9*k;line(r.x,r.y+18,r.x,r.y,'#ffbd4a',3,1);if(r.y>r.ty)return true;burst(r.x,r.y);return false});
+ sparks=sparks.filter(s=>{s.vx*=.965;s.vy=s.vy*.965+.045;s.x+=s.vx*k;s.y+=s.vy*k;s.l-=.014*k;if(s.l<=0)return false;
+  line(s.x-s.vx*4,s.y-s.vy*4,s.x,s.y,s.c,2.6*s.l+.6,s.l);return true});
+}
+
+/* love medicine */
+const DOSES=['Eat well ❤️','Take your medicines 💊','Get enough rest 🌸','Stay happy, always ❤️','Less stress, more happiness ✨','Get well soon! baby 🫶'];
+let dose=0;
+DOSES.forEach((_,i)=>{const p=document.createElement('button');p.className='pill';p.setAttribute('aria-label','capsule '+(i+1));
+ p.onclick=()=>{$('#dose').textContent=DOSES[dose++%DOSES.length];p.classList.add('taken');tone(660+i*60)};$('#jar').appendChild(p)});
+
+/* hug */
+const hug=$('#hug');let holding=false,held=0;
+hug.onpointerdown=e=>{holding=true;hug.setPointerCapture(e.pointerId)};
+hug.onpointerup=hug.onpointercancel=()=>holding=false;
+hug.oncontextmenu=e=>e.preventDefault();
+function warmHug(dt){
+ if(held>=1)return;
+ held=Math.max(0,Math.min(1,held+(holding?dt/2.5:-dt)));
+ hug.style.setProperty('--p',held*100+'%');
+ if(held>=1){$('#hugtext').textContent='hugged tight. now go rest ♡';volley(5)}
+ else $('#hugtext').textContent=holding?'hugging you…':'press and hold';
+}
+
+/* night window */
+const night=$('#night'),nc=night.querySelector('canvas'),g=nc.getContext('2d');
+const stars=Array.from({length:70},()=>[Math.random(),Math.random()*.7,rand(.4,1.6),rand(0,TAU)]);
+function sky(t){
+ const W=nc.offsetWidth,H=nc.offsetHeight;if(!W)return;if(nc.width!=W){nc.width=W;nc.height=H}
+ g.clearRect(0,0,W,H);g.fillStyle='#fff4dc';
+ stars.forEach(([x,y,r,p])=>{g.globalAlpha=.3+.7*Math.abs(Math.sin(t+p));g.beginPath();g.arc(x*W,y*H,r,0,TAU);g.fill()});
+ g.globalAlpha=1;
+ for(let i=0,x=0;x<W;i++,x+=34){const h=45+(i*47)%60;g.fillStyle='#092127';g.fillRect(x,H-h,32,h);g.fillStyle='#ffd08a';for(let y=H-h+10;y<H-10;y+=16)if((i+y)%3){g.fillRect(x+8,y,4,6);g.fillRect(x+20,y,4,6)}}
+}
+night.onpointerdown=e=>{launch(e.clientX,e.clientY);setTimeout(()=>launch(e.clientX+rand(-80,80),e.clientY+rand(-60,60)),220)};
+
+/* bouquet */
+const bq=$('#bouquet'),b=bq.getContext('2d');let kind='rose',flowers=[];
+const TINT={rose:['#d94f5c','#ee7b78','#f7a89c'],daisy:['#ffffff','#fff4e2','#ffe6da'],tulip:['#f2a94e','#ee7d6b','#f6c7a6']};
+function addFlower(type){if(flowers.length>=18)return;const i=flowers.length,a=i*2.399,r=44*Math.sqrt(i);
+ flowers.push({type,x:300+Math.cos(a)*r,y:235+Math.sin(a)*r*.72,t:0,c:TINT[type][Math.random()*3|0]})}
+['rose','rose','tulip','rose','daisy','rose'].forEach(addFlower);
+const oval=(x,y,rx,ry,rot,col)=>{b.fillStyle=col;b.beginPath();b.ellipse(x,y,rx,ry,rot,0,TAU);b.fill()};
+function head(o){b.save();b.translate(o.x,o.y);const s=1-Math.pow(1-o.t,3);b.scale(s,s);b.shadowColor='#1f4e5240';b.shadowBlur=10;
+ if(o.type==='daisy'){for(let i=0;i<12;i++){const a=i*TAU/12;oval(Math.cos(a)*29,Math.sin(a)*29,22,9,a,o.c)}oval(0,0,15,15,0,'#f2b43f')}
+ else if(o.type==='tulip'){oval(-17,0,20,38,-.3,o.c);oval(17,0,20,38,.3,o.c);oval(0,3,21,42,0,o.c);b.strokeStyle='#ffffff77';b.lineWidth=2;b.beginPath();b.ellipse(0,3,21,42,0,0,TAU);b.stroke()}
+ else{oval(0,0,45,42,0,o.c);b.shadowBlur=0;b.strokeStyle='#ffffffaa';b.lineWidth=3;b.lineCap='round';for(let i=0;i<9;i++){b.beginPath();b.arc(Math.cos(i*2.4)*3,Math.sin(i*2.4)*3,6+i*4,i*2.4,i*2.4+2.3);b.stroke()}}
+ b.restore()}
+function bouquet(){
+ b.clearRect(0,0,600,640);
+ b.fillStyle='#b5dccd';b.beginPath();b.moveTo(70,250);b.quadraticCurveTo(300,130,530,250);b.lineTo(345,610);b.lineTo(255,610);b.fill();
+ flowers.forEach(o=>{o.t=Math.min(1,o.t+.03);b.strokeStyle='#4f8a72';b.lineWidth=6;b.beginPath();b.moveTo(300,500);b.quadraticCurveTo(300,380,o.x,o.y);b.stroke();
+  oval((o.x+300)/2+18,(o.y+400)/2,26*o.t,10*o.t,-.6,'#6aa78b')});
+ flowers.forEach(head);
+ b.fillStyle='#d5efe4';b.beginPath();b.moveTo(105,320);b.lineTo(300,430);b.lineTo(345,610);b.lineTo(255,610);b.fill();
+ b.fillStyle='#e6f6ee';b.beginPath();b.moveTo(495,320);b.lineTo(270,450);b.lineTo(255,610);b.lineTo(345,610);b.fill();
+ oval(262,495,40,19,.35,'#e26d62');oval(338,495,40,19,-.35,'#e26d62');oval(300,498,15,15,0,'#c5524b');
+}
+bq.onpointerdown=()=>{if(flowers.length>=18)flowers=[];addFlower(kind);tone(660+flowers.length*30);drawCard()};
+$$('[data-f]').forEach(x=>x.onclick=()=>{kind=x.dataset.f;$$('[data-f]').forEach(y=>y.classList.toggle('on',y===x));addFlower(kind);drawCard()});
+
+/* keepsake card */
+const post=$('#post'),p=post.getContext('2d');
+function drawCard(){
+ const saved=flowers.map(o=>o.t);flowers.forEach(o=>o.t=1);bouquet();
+ const gr=p.createLinearGradient(0,0,0,1350);gr.addColorStop(0,'#123638');gr.addColorStop(.55,'#2b6b6c');gr.addColorStop(1,'#f3b9a1');p.fillStyle=gr;p.fillRect(0,0,1080,1350);
+ p.strokeStyle='#e8c77a';p.lineWidth=3;p.beginPath();p.moveTo(60,1290);p.lineTo(60,540);p.arc(540,540,480,Math.PI,TAU);p.lineTo(1020,1290);p.closePath();p.stroke();
+ p.textAlign='center';p.fillStyle='#fdf3df';p.font="italic 500 92px 'Cormorant Garamond'";p.fillText('Happy New Year',540,270);
+ p.font="600 160px 'Cormorant Garamond'";p.fillStyle='#f0cd7e';p.fillText('2027',540,430);
+ p.drawImage(bq,240,450,600,640);
+ p.fillStyle='#123638';p.font="700 66px Caveat";p.fillText('for Shivi ♡',540,1165);
+ p.font="500 52px Caveat";p.fillText(' 💐, Shivam',540,1240);
+ flowers.forEach((o,i)=>o.t=saved[i]);
+}
+$('#save').onclick=()=>{drawCard();const a=document.createElement('a');a.download='Shivam-to-Shivi-2027.png';a.href=post.toDataURL();a.click()};
+document.fonts.ready.then(drawCard);setTimeout(drawCard,1500);
+
+/* ending */
+$('#env').onclick=()=>{$('#env').classList.add('open');volley(10)};
+$('#reply').onclick = () => open(
+  'https://t.me/Inevitable_0007?text=' +
+  encodeURIComponent('🥰❤️✨'),
+  '_blank'
+);
+$('#again').onclick=()=>{
+ held=0;hug.style.setProperty('--p','0%');dose=0;$('#dose').textContent='';$$('.pill').forEach(x=>x.classList.remove('taken'));
+ $('#env').classList.remove('open');$('#intro').classList.remove('open');
+ setTimeout(()=>{io.disconnect();sections.forEach(s=>s.classList.remove('seen'));document.body.classList.add('locked');scrollTo(0,0)},1100);
+};
+
+/* moves on by itself, one page at a time, when nobody is touching */
+['pointerdown','touchstart','touchmove','wheel','keydown'].forEach(e=>addEventListener(e,()=>idle=0,{passive:true}));
+const current=()=>sections.reduce((found,s,i)=>s.getBoundingClientRect().top<innerHeight*.5?i:found,0);
+
+let last=performance.now(),nextShot=1;
+function loop(ms){
+ const dt=Math.min((ms-last)/1000,.05);last=ms;
+ if(!$('#intro').classList.contains('open')){
+  idle=0;nextShot-=dt;
+  if(nextShot<0){launch(rand(.1,.9)*innerWidth,rand(.1,.4)*innerHeight);nextShot=rand(.7,1.5)}
+ } else if(!holding){
+  idle+=dt;const i=current();
+  if(i===1&&idle>5&&!dose)$('.pill').click();
+  if(false){sections[i+1].scrollIntoView({behavior:'smooth'});idle=0}
+  else if(idle>5&&i===sections.length-1&&!$('#env').classList.contains('open'))$('#env').click();
+ } else idle=0;
+ warmHug(dt);sky(ms/1000);bouquet();fireworks(dt*60);requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+
+<style>
+/* one full page per scroll */
+html{scroll-snap-type:y mandatory}
+section{scroll-snap-align:start;scroll-snap-stop:always;gap:14px;padding:24px 18px}
+section>*{transition-duration:.6s}
+section.seen>*:nth-child(n){transition-delay:.1s}
+.arch{width:min(70vw,290px,42vh)}
+#night{height:min(60vh,500px)}
+#bouquet{width:min(88vw,380px,44vh)}
+#post{width:min(80vw,320px,50vh)}
+#sticker{width:auto;max-height:12vh}
+@media (max-height:700px){section{gap:9px;padding:14px}h2{font-size:32px}#sticker{display:none}}
+
+/* medicine bottle */
+#jar{width:min(86vw,320px);grid-template-columns:repeat(3,1fr);gap:14px;padding:36px 18px 22px;border-radius:30px 30px 56px 56px;background:linear-gradient(110deg,#ffffffd0,#c8e9dd80 55%,#ffffffb0)}
+#jar .pill{position:relative;height:84px;background:none;box-shadow:none;transform:none;opacity:1;animation:floaty 2.6s ease-in-out infinite}
+#jar .pill:nth-child(2n){animation-delay:-1.3s}
+#jar .pill:before,#jar .pill:after{content:"";position:absolute;left:calc(50% - 17px);width:34px;height:36px;transition:.5s cubic-bezier(.3,1.6,.5,1)}
+#jar .pill:before{top:6px;border-radius:20px 20px 3px 3px;background:linear-gradient(90deg,#f59a8e,#e26d62 45%,#b94a48)}
+#jar .pill:after{top:42px;border-radius:3px 3px 20px 20px;background:linear-gradient(90deg,#fff,#fff4e8 55%,#e5d3c4);box-shadow:0 8px 12px #1f4e5233}
+#jar .pill.taken{animation:none}
+#jar .pill.taken:before{transform:translate(-9px,-7px) rotate(-28deg);opacity:.45}
+#jar .pill.taken:after{transform:translate(9px,7px) rotate(28deg);opacity:.45}
+@keyframes floaty{50%{translate:0 -6px}}
+#dose{width:min(86vw,320px);min-height:84px;display:flex;align-items:center;justify-content:center;padding:12px 18px;background:#fff;border-radius:16px;border:1.5px dashed var(--coral)}
+#dose:empty:before{content:"♡ ❤️ ♡"}
+
+/* tap to open */
+.taphint{position:absolute;left:0;right:0;bottom:22px;z-index:5;color:#fff;font:700 28px 'Caveat';animation:floaty 1.4s infinite;pointer-events:none}
+.env.open .taphint{display:none}
+
+/* love messages */
+.love{position:fixed;z-index:33;pointer-events:none;white-space:nowrap;color:#fff;font:700 30px 'Caveat';text-shadow:0 0 10px #e26d62,0 2px 6px #000a}
+</style>
+
+<script>
+/* hearts and messages on every sky tap */
+const LOVE=['love u baby ♡','♡♡','get well soon ♡','stay happy ♡','happy new year ♡','never cry ♡'];
+let loveNo=0;
+function floatUp(text,x,y,size,time){
+ const e=document.createElement('span');e.className='love';e.textContent=text;
+ e.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px`;
+ document.body.appendChild(e);
+ e.animate([{transform:'translate(-50%,0) scale(.4)',opacity:0},{transform:'translate(-50%,-30px) scale(1)',opacity:1,offset:.2},{transform:'translate(-50%,-150px)',opacity:0}],{duration:time,easing:'ease-out',fill:'forwards'});
+ setTimeout(()=>e.remove(),time);
+}
+$('#night').addEventListener('pointerdown',e=>{
+ floatUp(LOVE[loveNo++%LOVE.length],Math.min(Math.max(e.clientX,110),innerWidth-110),e.clientY,30,2600);
+ for(let i=0;i<8;i++)floatUp(['❤️','💕','💗'][i%3],e.clientX+rand(-90,90),e.clientY+rand(-20,60),rand(16,30),rand(1500,2800));
+});
+
+/* capsules */
+const doseCount=document.createElement('p');doseCount.className='hand';
+$('#jar').parentNode.appendChild(doseCount);
+doseCount.textContent='tap those 😁 ';
+$$('.pill').forEach(pill=>pill.addEventListener('click',()=>{
+ const taken=$$('.pill.taken').length;
+ doseCount.textContent=taken===6?'all done, my good girl ♡':`${taken} of 6 taken`;
+ const b=pill.getBoundingClientRect();
+ floatUp('💗',b.left+b.width/2,b.top+20,28,1400);
+ if(taken===6)volley(5);
+}));
+$('#again').addEventListener('click',()=>doseCount.textContent='take your pills, baby');
+$$('#jar ~ .hand').forEach(p=>{if(p!==doseCount)p.remove()});
+
+/* envelope opens only when she taps it */
+$('#env').insertAdjacentHTML('beforeend','<span class="taphint">tap to open ♡</span>');
+$('#env').onclick=e=>{if(!e.isTrusted)return;$('#env').classList.add('open');volley(10)};
+</script>
+
+<style>
+section{position:relative;padding-bottom:52px}
+section>.more{position:absolute;left:0;right:0;bottom:10px;font:700 21px 'Caveat';color:var(--coral);cursor:pointer}
+.more b{display:block;font-size:20px;line-height:.8;animation:nudge 1.1s infinite}
+@keyframes nudge{50%{transform:translateY(6px)}}
+</style>
+
+<script>
+/* "more below" sign on every page except the last */
+sections[0].querySelector('.hand').remove();
+sections.slice(0,-1).forEach((section,i)=>{
+ const more=document.createElement('p');
+ more.className='more';
+ more.innerHTML='scroll, there\'s more<b>↓</b>';
+ more.onclick=()=>sections[i+1].scrollIntoView({behavior:'smooth'});
+ section.appendChild(more);
+});
+
+/* auto play opens all six capsules before moving on */
+setInterval(()=>{
+ const next=$('.pill:not(.taken)');
+ if(next && $('#intro').classList.contains('open') && current()===1 && idle>4){
+  next.click();
+  idle=3;   // next capsule in about a second, page waits
+ }
+},200);
+</script>
+
+<style>
+section.wait{position:fixed;top:200vh;left:0;right:0;visibility:hidden}
+.more.need b{display:none}
+</style>
+
+<script>
+let skyTaps=0, flowerTaps=0, cardSaved=false;
+
+/* what finishes each page (the last page needs nothing) */
+const steps=[
+ {done:()=>true},
+ {done:()=>$$('.pill.taken').length===6, ask:'take all to continue ♡'},
+ {done:()=>held>=1,        ask:'hold the heart till it fills ♡'},
+ {done:()=>skyTaps>=6,     ask:'tap the sky 6 times ♡'},
+ {done:()=>flowerTaps>=4,  ask:'add atleast 4 flowers to continue ♡'},
+ {done:()=>cardSaved,      ask:'save your card to continue ♡'}
+];
+
+$('#night').addEventListener('pointerdown',()=>skyTaps++);
+$('#bouquet').addEventListener('pointerdown',()=>flowerTaps++);
+$$('[data-f]').forEach(b=>b.addEventListener('click',()=>flowerTaps++));
+$('#save').addEventListener('click',()=>cardSaved=true);
+$('#again').addEventListener('click',()=>{skyTaps=0;flowerTaps=0;cardSaved=false});
+
+/* capsules must be taken by her, not by auto play */
+document.addEventListener('click',e=>{
+ if(!e.isTrusted && e.target.classList.contains('pill')) e.stopPropagation();
+},true);
+
+let before=steps.map(s=>s.done());
+function checkSteps(){
+ const now=steps.map(s=>s.done());
+ const stop=now.indexOf(false);   // first unfinished page
+
+ sections.forEach((s,i)=>s.classList.toggle('wait', stop!==-1 && i>stop));
+
+ steps.forEach((step,i)=>{
+  const sign=sections[i].querySelector('.more');
+  const need=!now[i];
+  if(sign.classList.contains('need')!==need || !sign.dataset.set){
+   sign.dataset.set=1;
+   sign.classList.toggle('need',need);
+   sign.innerHTML=need?step.ask:'scroll, there\'s more<b>↓</b>';
+  }
+  /* just finished: move to the next page after a moment */
+  if(false) setTimeout(()=>{
+   if(current()===i) sections[i+1].scrollIntoView({behavior:'smooth'});
+  },2800);
+ });
+ before=now;
+}
+checkSteps();
+setInterval(checkSteps,200);
+</script>
+</body>
+</html>
